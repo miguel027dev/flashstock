@@ -1,47 +1,38 @@
 # Flash Stock — Site + Painel de Móveis Planejados
 
-## Como rodar
+Aplicação Flask com catálogo público de móveis planejados e painel administrativo para gerenciamento de produtos e imagens.
+
+## Funcionalidades
+
+- Landing page, página institucional e catálogo com filtros.
+- Páginas individuais de produtos, com galeria de fotos e especificações.
+- Painel autenticado para cadastrar, editar e remover produtos.
+- Gestão de categorias, medidas, materiais, acabamentos, preços estimados e visibilidade.
+- Persistência em SQLite.
+
+## Executar localmente
 
 ```bash
 pip install -r requirements.txt
 python app.py
 ```
 
-Acesse: http://localhost:5000
-
-## Páginas
-
-- `/` — Página inicial (landing)
-- `/sobre` — Sobre Nós
-- `/catalogo` — Catálogo de produtos (com filtro por categoria)
-- `/catalogo/produto/<id>` — Página individual do produto, com galeria de fotos e especificações
-- `/login` — Login administrativo
-- `/cadastro` — Painel de cadastro de produtos (protegido por login)
+Acesse `http://localhost:5000`.
 
 ## Acesso administrativo
 
-- **E-mail:** flashtock@gmail.com
-- **Senha:** @Batatas123
-
-No painel `/cadastro` é possível cadastrar, editar e excluir móveis planejados, com:
-- Categoria, descrição, material e acabamento
-- Faixas de largura, altura e profundidade (móveis sob medida)
-- Preço estimado e prazo de produção
-- Marcação de destaque e visibilidade (ativo/inativo)
-- Upload de várias fotos por produto, com opção de excluir fotos existentes
-
-## Banco de dados
-
-SQLite (`flashstock.db`), criado automaticamente na primeira execução. Tabelas: `produtos` e `imagens`.
+O acesso à área `/login` deve ser configurado em ambiente seguro. **Não publique credenciais reais no README ou no código-fonte.** Caso tenha usado credenciais de teste compartilhadas, substitua-as antes de colocar o projeto em produção.
 
 ## Estrutura
 
-```
+```text
 app.py
 templates/
-  index.html, sobre.html, catalogo.html, produto.html, login.html, cadastro.html
 static/
-  css/shared.css, js/shared.js
-  uploads/   (fotos dos produtos)
-  assets/    (logo.png opcional)
+  css/
+  js/
+  uploads/
+  assets/
 ```
+
+O banco `flashstock.db` é criado automaticamente na primeira execução.
